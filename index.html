@@ -39,9 +39,11 @@ footer{margin-top:36px;color:#93c5fd;font-size:14px}
 <article class="box"><h2>Atendimento organizado</h2><p>Nosso Assistente Virtual vai ajudar a abrir e acompanhar cada ordem de serviço.</p></article>
 <article class="box"><h2>Segurança primeiro</h2><p>Processo cuidadoso, transparente e pensado para proteger o aparelho e os dados do dono.</p></article>
 </div>
+<p class="caption">👀 Visitas: <span id="visitas">…</span></p>
 <footer>© 2026–2027 Creator Technology • Aguardem, em breve</footer>
 </section></main>
 <script>
+fetch('https://countapi.mileshilliard.com/api/v1/hit/creator_technology_site_visits_2026').then(r=>r.json()).then(d=>{document.getElementById('visitas').textContent=d.value??d.count??'—'}).catch(()=>{document.getElementById('visitas').textContent='—'});
 const camada=document.querySelector('.gotas');
 for(let i=0;i<42;i++){const g=document.createElement('span');g.className='gota';const t=4+Math.random()*18;g.style.width=t+'px';g.style.height=t+'px';g.style.left=Math.random()*100+'%';g.style.opacity=.25+Math.random()*.65;g.style.animationDuration=(9+Math.random()*14)+'s';g.style.animationDelay=(-Math.random()*18)+'s';camada.appendChild(g)}
 </script>
