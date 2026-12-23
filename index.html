@@ -8,6 +8,8 @@
 <meta property="og:title" content="Creator Technology — Em breve">
 <meta property="og:description" content="Seu aparelho antigo ainda pode ter uma nova vida. Aguardem, em breve.">
 <meta property="og:image" content="https://creator-technology.github.io/assets/assistente-creator.webp">
+<link rel="icon" type="image/webp" href="assets/marca-creator.webp">
+<link rel="apple-touch-icon" href="assets/marca-creator.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#eaf6ff;background:#04101f}
 .hero{position:relative;overflow:hidden;min-height:100vh;display:grid;place-items:center;padding:28px;background:linear-gradient(rgba(2,12,24,.35),rgba(2,12,24,.72)),url('assets/fundo-creator.webp') center/cover fixed;animation:fundoVivo 18s ease-in-out infinite alternate}@keyframes fundoVivo{from{background-position:center;background-size:105%}to{background-position:center 42%;background-size:112%}}.gotas{position:absolute;inset:0;pointer-events:none;overflow:hidden}.gota{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(125,211,252,.35) 45%,rgba(14,116,233,.12));box-shadow:0 0 18px rgba(125,211,252,.55);animation:subir linear infinite}@keyframes subir{to{transform:translateY(-115vh) translateX(28px);opacity:0}}.card{position:relative;z-index:1}
@@ -32,11 +34,27 @@ h1{margin:22px 0 8px;font-size:clamp(44px,8vw,82px);line-height:.95;letter-spaci
 .botao:disabled{opacity:.6;cursor:wait}.privacidade{color:#93c5fd;font-size:13px;line-height:1.55;margin:14px 0 0;text-align:center}
 #retorno-contato{text-align:center;font-weight:800;line-height:1.55;margin:16px 0 0;min-height:24px}
 .oculto{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+.marca{width:112px;height:112px;object-fit:contain;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 24px rgba(125,211,252,.75))}
+.secao{margin:38px auto 8px;max-width:900px;text-align:left;padding:30px;border-radius:24px;background:rgba(3,18,34,.66);border:1px solid rgba(125,211,252,.34)}
+.secao h2{text-align:center;margin:0 0 12px;font-size:clamp(26px,4vw,38px);color:#fff}
+.secao h3{color:#bae6fd;margin:24px 0 8px;font-size:20px}
+.secao p,.secao li{color:#dbeafe;line-height:1.65}
+.secao ul,.secao ol{margin:10px 0;padding-left:24px}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.passo{padding:20px;border-radius:20px;background:rgba(8,47,73,.55);border:1px solid rgba(125,211,252,.28)}
+.passo b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;margin-bottom:10px}
+.passo h3{margin:0 0 8px;color:#fff}.passo p{margin:0}
+.aviso{padding:18px 20px;border-radius:18px;background:rgba(12,74,110,.55);border:1px solid rgba(125,211,252,.4)}
+details{padding:16px 18px;border-radius:16px;background:rgba(8,47,73,.5);border:1px solid rgba(125,211,252,.25);margin:12px 0}
+summary{cursor:pointer;font-weight:900;color:#fff;line-height:1.45}
+details p{margin:10px 0 0}
 footer{margin-top:36px;color:#93c5fd;font-size:14px}
 </style>
 </head>
 <body>
 <main class="hero"><div class="gotas" aria-hidden="true"></div><section class="card">
+<img class="marca" src="assets/marca-creator.webp" alt="Símbolo Creator Technology">
 <div class="badge">Feito sob medida</div>
 <h1>Creator <span>Technology</span></h1>
 <p class="sub">Seu notebook, computador ou tablet antigo ainda pode ter uma nova vida — leve, bonito e feito para o seu aparelho.</p>
@@ -52,6 +70,95 @@ footer{margin-top:36px;color:#93c5fd;font-size:14px}
 <article class="box"><h2>Atendimento organizado</h2><p>Nosso Assistente Virtual vai ajudar a abrir e acompanhar cada ordem de serviço.</p></article>
 <article class="box"><h2>Segurança primeiro</h2><p>Processo cuidadoso, transparente e pensado para proteger o aparelho e os dados do dono.</p></article>
 </div>
+
+<section class="secao" id="o-que-e">
+<h2>O que é a Creator Technology?</h2>
+<p>A Creator Technology nasceu para <strong>ressuscitar aparelhos antigos</strong> que ainda têm vida, mas ficaram lentos, pesados ou esquecidos porque o sistema original já não acompanha o uso de hoje.</p>
+<p>Em vez de simplesmente apagar e instalar qualquer coisa, cada aparelho passa por avaliação. Quando ele é aprovado, nossa equipe técnica prepara uma migração <strong>dedicada e sob demanda</strong>, pensada para aquele modelo e para o uso do dono.</p>
+<div class="grid">
+<article class="box"><h2>📱 Creator O.S. Mobile</h2><p>Para celulares e tablets Android antigos compatíveis, com sistema leve, limpo e feito sob medida para o aparelho.</p></article>
+<article class="box"><h2>💻 Creator O.S. PC</h2><p>Para notebooks e computadores antigos, com Linux leve, bonito e fácil de usar, nos modos visual completo, simples ou leve máximo, conforme o hardware.</p></article>
+<article class="box"><h2>🧰 Feito sob medida</h2><p>Nada de pacote genérico jogado no aparelho: modelo, memória, armazenamento, tela, bateria e estado real entram na análise.</p></article>
+<article class="box"><h2>🤖 Assistente Virtual</h2><p>Nosso Assistente Virtual Creator Technology vai ajudar a abrir, organizar e acompanhar cada ordem de serviço quando o atendimento abrir.</p></article>
+</div>
+</section>
+
+<section class="secao" id="como-vai-funcionar">
+<h2>Como vai funcionar</h2>
+<p>Estamos preparando o atendimento com calma para abrir do jeito certo. Quando a ordem de serviço estiver disponível, o caminho será assim:</p>
+<div class="passos">
+<article class="passo"><b>1</b><h3>Ficha e foto</h3><p>Você preenche uma ficha padrão com marca, modelo, ano aproximado e estado do aparelho, e envia uma foto dele ligado.</p></article>
+<article class="passo"><b>2</b><h3>Análise de aptidão</h3><p>Nossa equipe confere se o hardware entra no padrão, se há caminho seguro de migração e se vale a pena seguir.</p></article>
+<article class="passo"><b>3</b><h3>Resposta honesta</h3><p>Se o aparelho não for apto, avisamos com gentileza. Sem promessa de milagre e sem iludir ninguém.</p></article>
+<article class="passo"><b>4</b><h3>Envio do aparelho</h3><p>Com o aparelho aprovado, o dono envia o equipamento para verificação e migração, seguindo as orientações da ordem de serviço.</p></article>
+<article class="passo"><b>5</b><h3>Migração dedicada</h3><p>A equipe técnica prepara e migra o sistema de forma dedicada e sob demanda para cada aparelho aprovado.</p></article>
+<article class="passo"><b>6</b><h3>Testes e aprovação</h3><p>O aparelho é testado e só segue adiante depois de aprovado nos testes finais de uso, estabilidade e segurança.</p></article>
+<article class="passo"><b>7</b><h3>Retorno ao dono</h3><p>Depois da aprovação final, o aparelho volta para o dono começar sua vida nova, leve e pronto para servir.</p></article>
+<article class="passo"><b>8</b><h3>Acompanhamento</h3><p>Quando o atendimento abrir, cada ordem de serviço poderá ser acompanhada por status: recebida, em análise, em migração, em testes, postada e entregue.</p></article>
+</div>
+<p class="aviso"><strong>Importante:</strong> ainda estamos em fase de preparação. A lista de interesse já está aberta nesta página, mas a ordem de serviço, preços, prazos e condições serão anunciados somente quando tudo estiver testado e pronto.</p>
+</section>
+
+<section class="secao" id="padrao-hardware">
+<h2>Padrão inicial de hardware</h2>
+<p>O ano ajuda como referência, mas quem decide é o diagnóstico do modelo e do estado real. Aparelho muito velho, danificado ou fora do padrão só entra após avaliação, sem garantia de resultado.</p>
+<h3>Creator O.S. PC</h3>
+<ul>
+<li>Computador ou notebook Intel/AMD <strong>64 bits</strong>, em geral de <strong>2008 em diante</strong>.</li>
+<li>Mínimo inicial: <strong>2 GB de RAM</strong> e <strong>16 GB</strong> de armazenamento saudável, no modo simples/leve.</li>
+<li>Recomendado: <strong>4 GB ou mais</strong> de RAM e <strong>32 GB ou mais</strong>, de preferência SSD.</li>
+<li>Processador somente 32 bits ou memória muito pouca fica fora do padrão, no máximo para avaliação limitada.</li>
+</ul>
+<h3>Creator O.S. Mobile</h3>
+<ul>
+<li>Celular ou tablet <strong>Android</strong>, em geral de <strong>2014 em diante</strong>, com desbloqueio permitido pelo fabricante.</li>
+<li>Mínimo inicial: cerca de <strong>1,5 a 2 GB de RAM</strong> e <strong>16 GB</strong> de armazenamento.</li>
+<li>Recomendado: <strong>3 GB ou mais</strong> de RAM e <strong>32 GB ou mais</strong>.</li>
+<li>O modelo exato sempre é conferido antes de qualquer envio.</li>
+</ul>
+<h3>Condições para aceitar</h3>
+<ul>
+<li>O aparelho liga e entra no sistema, mesmo antigo ou lento.</li>
+<li>Tela, toque ou teclado utilizáveis.</li>
+<li>Bateria sem estufar e armazenamento sem defeito grave.</li>
+<li>Sem conta bloqueada, senha desconhecida ou impedimento do fabricante.</li>
+<li>Somente o dono ou pessoa autorizada pode solicitar o serviço.</li>
+</ul>
+</section>
+
+<section class="secao" id="o-que-nao-fazemos">
+<h2>O que não fazemos</h2>
+<ul>
+<li><strong>iPhone e iPad:</strong> não trocamos o sistema da Apple nem instalamos Lineage/Android. No máximo, avaliação futura para uso dedicado com o próprio sistema Apple.</li>
+<li>Não desbloqueamos aparelho roubado, bloqueado, com conta de outra pessoa ou senha desconhecida.</li>
+<li>Não trabalhamos com bateria estufada, tela inutilizável ou defeito grave de hardware sem reparo prévio.</li>
+<li>Não prometemos que todo aparelho antigo vai funcionar: hardware tem limite, e a análise existe justamente para dizer a verdade antes.</li>
+<li>Não usamos atalhos ilegais, cópias piratas ou componentes sem licença.</li>
+</ul>
+</section>
+
+<section class="secao" id="seguranca-conformidade">
+<h2>Segurança e conformidade</h2>
+<p>Seguimos <strong>boas práticas e diretrizes de segurança reconhecidas internacionalmente</strong>, respeitando a legislação brasileira, a LGPD e as regras das plataformas utilizadas. Nosso compromisso é aprimorar continuamente a segurança do atendimento para proteger o aparelho, os dados e a confiança de cada dono.</p>
+<ul>
+<li>Utilizamos somente <strong>software livre/aberto ou devidamente licenciado</strong> e componentes em conformidade legal.</li>
+<li>Não afirmamos certificação ou homologação que não possuímos; transparência também faz parte da segurança.</li>
+<li>Fotos e fichas servem para análise de aptidão e organização do atendimento, com acesso restrito.</li>
+<li>Contatos da lista de interesse são guardados somente para aviso do lançamento e pesquisa de interesse, com consentimento e possibilidade de pedir exclusão.</li>
+<li>Nunca pedimos senha, documento ou dado bancário pelo formulário desta página.</li>
+<li>Antes da migração, as orientações de backup e de dados pessoais serão explicadas com clareza na ordem de serviço.</li>
+</ul>
+</section>
+
+<section class="secao" id="perguntas">
+<h2>Perguntas frequentes</h2>
+<details><summary>Já posso enviar meu aparelho?</summary><p>Ainda não. Estamos preparando e testando tudo. Por enquanto, deixe seu contato na lista de interesse e avisaremos quando a ordem de serviço abrir.</p></details>
+<details><summary>Meu aparelho antigo tem chance?</summary><p>Depende do modelo e do estado real. O padrão de hardware desta página dá uma primeira ideia, mas a decisão final vem da ficha, da foto dele ligado e da análise técnica.</p></details>
+<details><summary>Vocês fazem iPhone ou iPad?</summary><p>Não trocamos o sistema da Apple. O Creator O.S. Mobile é para Android compatível e o Creator O.S. PC é para computadores e notebooks.</p></details>
+<details><summary>Vai custar quanto?</summary><p>Preços ainda não foram anunciados. Só divulgaremos valores, prazos e condições quando o atendimento estiver pronto e testado.</p></details>
+<details><summary>Meus dados ficam seguros?</summary><p>Pedimos somente o necessário para aviso e pesquisa, com consentimento. Não venda de dados, não propaganda de terceiros e você pode pedir a exclusão.</p></details>
+<details><summary>Por que enviar o aparelho em vez de instalar em casa?</summary><p>Porque cada modelo tem suas particularidades. Com o aparelho na bancada, a equipe técnica migra, testa e aprova com cuidado, reduzindo erro de instalação e risco para o dono.</p></details>
+</section>
 
 <section class="interesse" id="quero-ser-avisado">
 <h2>Quero ser avisado</h2>
