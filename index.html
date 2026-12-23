@@ -19,6 +19,19 @@ h1{margin:22px 0 8px;font-size:clamp(44px,8vw,82px);line-height:.95;letter-spaci
 .caption{color:#bae6fd;margin:12px 0 0;font-weight:700}.soon{font-size:clamp(28px,5vw,44px);font-weight:900;margin:30px 0 8px}.small{color:#dbeafe;line-height:1.6;margin:0 auto;max-width:720px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:34px 0 8px;text-align:left}
 .box{padding:20px;border-radius:20px;background:rgba(8,47,73,.55);border:1px solid rgba(125,211,252,.28)}.box h2{margin:0 0 8px;font-size:19px;color:#fff}.box p{margin:0;color:#cfeafe;line-height:1.55}
+
+.interesse{margin:38px auto 8px;max-width:760px;text-align:left;padding:28px;border-radius:24px;background:rgba(3,18,34,.72);border:1px solid rgba(125,211,252,.4)}
+.interesse h2{text-align:center;margin:0 0 8px;font-size:clamp(26px,4vw,36px)}
+.interesse .intro{text-align:center;color:#dbeafe;line-height:1.6;margin:0 auto 22px;max-width:640px}
+.campo{margin:0 0 16px}.campo label{display:block;font-weight:800;margin:0 0 7px;color:#e0f2fe}
+.campo input,.campo textarea{width:100%;padding:14px 15px;border-radius:14px;border:1px solid rgba(125,211,252,.45);background:rgba(2,12,24,.72);color:#fff;font:inherit;outline:none}
+.campo input:focus,.campo textarea:focus{border-color:#7dd3fc;box-shadow:0 0 0 3px rgba(125,211,252,.22)}
+.consentimento{display:flex;gap:11px;align-items:flex-start;color:#dbeafe;line-height:1.55;margin:18px 0}
+.consentimento input{width:20px;height:20px;margin-top:2px;accent-color:#0ea5e9;flex:0 0 auto}
+.botao{width:100%;padding:16px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;font:inherit;font-weight:900;font-size:18px;cursor:pointer;box-shadow:0 14px 34px rgba(37,99,235,.35)}
+.botao:disabled{opacity:.6;cursor:wait}.privacidade{color:#93c5fd;font-size:13px;line-height:1.55;margin:14px 0 0;text-align:center}
+#retorno-contato{text-align:center;font-weight:800;line-height:1.55;margin:16px 0 0;min-height:24px}
+.oculto{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 footer{margin-top:36px;color:#93c5fd;font-size:14px}
 </style>
 </head>
@@ -39,11 +52,52 @@ footer{margin-top:36px;color:#93c5fd;font-size:14px}
 <article class="box"><h2>Atendimento organizado</h2><p>Nosso Assistente Virtual vai ajudar a abrir e acompanhar cada ordem de serviço.</p></article>
 <article class="box"><h2>Segurança primeiro</h2><p>Processo cuidadoso, transparente e pensado para proteger o aparelho e os dados do dono.</p></article>
 </div>
+
+<section class="interesse" id="quero-ser-avisado">
+<h2>Quero ser avisado</h2>
+<p class="intro">Tem um aparelho antigo parado? Deixe seu contato e conte qual é. Vamos avisar quando a Creator Technology abrir e usar as respostas para entender quais aparelhos a turma mais precisa ressuscitar.</p>
+<form id="form-contato" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="33383645-48a0-4360-8697-00e4b9eeb7cd">
+<input type="hidden" name="subject" value="Novo interesse — Creator Technology">
+<input type="hidden" name="from_name" value="Site Creator Technology">
+<input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" type="text" maxlength="80" autocomplete="name" required></div>
+<div class="campo"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" maxlength="120" autocomplete="email" required></div>
+<div class="campo"><label for="cidade">Cidade e estado</label><input id="cidade" name="cidade" type="text" maxlength="80" autocomplete="address-level2" placeholder="Ex.: Barbacena, MG" required></div>
+<div class="campo"><label for="aparelho">Aparelho parado</label><input id="aparelho" name="aparelho_parado" type="text" maxlength="120" placeholder="Ex.: notebook antigo, tablet Android, computador" required></div>
+<div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="4" maxlength="1000" placeholder="Conte um pouquinho: ele liga? Está lento? O que você gostaria de fazer com ele?"></textarea></div>
+<label class="consentimento"><input type="checkbox" name="consentimento_lgpd" value="Autorizo guardar meu contato para aviso do lançamento e pesquisa de interesse" required><span>Autorizo a Creator Technology a guardar meu nome, e-mail, cidade, aparelho e mensagem somente para me avisar sobre o lançamento e entender o interesse do público. Sei que posso pedir a exclusão dos meus dados.</span></label>
+<button class="botao" type="submit">Quero ser avisado</button>
+<p id="retorno-contato" role="status" aria-live="polite"></p>
+<p class="privacidade">Seus dados não serão vendidos nem usados para propaganda de terceiros. Não envie senhas, documentos ou dados bancários neste formulário.</p>
+</form>
+</section>
 <p class="caption">👀 Visitas: <span id="visitas">…</span></p>
 <footer>© 2026–2027 Creator Technology • Aguardem, em breve</footer>
 </section></main>
 <script>
 fetch('https://countapi.mileshilliard.com/api/v1/hit/creator_technology_site_visits_2026').then(r=>r.json()).then(d=>{document.getElementById('visitas').textContent=d.value??d.count??'—'}).catch(()=>{document.getElementById('visitas').textContent='—'});
+
+const formContato=document.getElementById('form-contato');
+formContato.addEventListener('submit',async(evento)=>{
+ evento.preventDefault();
+ const retorno=document.getElementById('retorno-contato');
+ const botao=formContato.querySelector('button[type="submit"]');
+ const chave=formContato.querySelector('[name="access_key"]').value;
+ if(chave.includes('SUBSTITUIR')){retorno.textContent='O formulário está sendo preparado. Tente novamente em breve.';return}
+ const ultimo=Number(sessionStorage.getItem('creator_contato_enviado_em')||0);
+ if(Date.now()-ultimo<60000){retorno.textContent='Recebemos seu contato há pouquinho. Aguarde um minuto antes de enviar outro.';return}
+ botao.disabled=true;botao.textContent='Enviando…';retorno.textContent='';
+ try{
+  const resposta=await fetch(formContato.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(formContato)))});
+  const dados=await resposta.json().catch(()=>({}));
+  if(!resposta.ok||dados.success===false)throw new Error('falha');
+  sessionStorage.setItem('creator_contato_enviado_em',String(Date.now()));
+  formContato.reset();
+  retorno.textContent='Obrigado! Seu contato foi guardado. Avisaremos quando a Creator Technology abrir. 💙';
+ }catch(e){retorno.textContent='Não consegui enviar agora. Confira sua internet e tente de novo em alguns minutos.'}
+ finally{botao.disabled=false;botao.textContent='Quero ser avisado'}
+});
 const camada=document.querySelector('.gotas');
 for(let i=0;i<42;i++){const g=document.createElement('span');g.className='gota';const t=4+Math.random()*18;g.style.width=t+'px';g.style.height=t+'px';g.style.left=Math.random()*100+'%';g.style.opacity=.25+Math.random()*.65;g.style.animationDuration=(9+Math.random()*14)+'s';g.style.animationDelay=(-Math.random()*18)+'s';camada.appendChild(g)}
 </script>
