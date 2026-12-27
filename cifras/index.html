@@ -34,6 +34,14 @@ summary{font-weight:800;cursor:pointer;color:#fff}
 .aviso{background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.55);border-radius:18px;padding:22px;text-align:center;margin-top:36px}
 footer{text-align:center;color:#9fb8d2;padding:26px 20px 40px}
 a{color:#f2d57e}
+form{max-width:480px;margin:18px auto 0;text-align:left}
+.campo{margin-bottom:14px}.campo label{display:block;font-weight:700;color:#fff;margin-bottom:6px}
+.campo input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.95);color:#12233d;font-size:16px}
+.consentimento{display:flex;gap:10px;align-items:flex-start;color:#d7e6f5;font-size:14px;margin:14px 0}
+.consentimento input{margin-top:4px;width:18px;height:18px;flex:0 0 auto}
+form .botao{width:100%;border:0;cursor:pointer;font-family:inherit}
+.privacidade{font-size:13px;color:#cfe3f7;text-align:center}
+.oculto{display:none}
 </style>
 </head>
 <body>
@@ -43,7 +51,7 @@ a{color:#f2d57e}
 <h1>Creator Cifras</h1>
 <p class="slogan">Suas cifras no bolso, <strong>100% offline</strong>.<br>A saída do papel: importe, organize, edite e toque — sem internet, sem conta e sem anúncio.</p>
 <div class="filete"></div>
-<p><a class="botao" href="../#quero-ser-avisado">Quero ser avisado do lançamento</a></p>
+<p><a class="botao" href="#lista">Quero ser avisado do lançamento</a></p>
 </header>
 <main>
 <h2>O que ele faz</h2>
@@ -81,10 +89,24 @@ a{color:#f2d57e}
 <details><summary>Funciona no meu aparelho antigo?</summary><p>O app roda em Android 5 ou mais recente e foi feito leve para aparelho antigo e novo. PDF com senha não abre.</p></details>
 <details><summary>Meus dados vão para algum servidor?</summary><p>Não. Não há conta, servidor, anúncios nem rastreamento. Tudo fica no seu aparelho, e você pode fazer backup da biblioteca em arquivo zip para guardar onde quiser.</p></details>
 
-<div class="aviso">
+<div class="aviso" id="lista">
 <h2 style="margin-top:0">Em breve na Play Store</h2>
-<p>O Creator Cifras está na reta final de preparação. Deixe seu contato na lista de interesse da Creator Technology e avisamos quando ele estiver no ar — sem promessa de data, sem spam.</p>
-<p><a class="botao" href="../#quero-ser-avisado">Entrar na lista de interesse</a></p>
+<p>O Creator Cifras está na reta final de preparação. Deixe seu e-mail e o aparelho que você usa, e avisamos quando ele estiver no ar — sem promessa de data, sem spam.</p>
+<form id="form-cifras" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="33383645-48a0-4360-8697-00e4b9eeb7cd">
+<input type="hidden" name="subject" value="Novo interesse — Creator Cifras">
+<input type="hidden" name="from_name" value="Página Creator Cifras">
+<input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="campo"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="voce@exemplo.com" required></div>
+<div class="campo"><label for="aparelho">Aparelho que você usa</label><input id="aparelho" name="aparelho" type="text" maxlength="120" placeholder="Ex.: Samsung Galaxy A15, tablet Android antigo" required></div>
+<label class="consentimento"><input type="checkbox" name="consentimento_lgpd" value="Autorizo guardar meu e-mail e aparelho somente para aviso do lançamento do Creator Cifras" required><span>Autorizo a Creator Technology a guardar meu e-mail e o aparelho que uso somente para me avisar do lançamento do Creator Cifras. Sei que posso pedir a exclusão dos meus dados.</span></label>
+<button class="botao" type="submit">Quero ser avisado</button>
+<p id="retorno-cifras" role="status" aria-live="polite"></p>
+<p class="privacidade">Seus dados não serão vendidos nem usados para propaganda de terceiros. Não envie senhas ou dados bancários.</p>
+</form>
+<script>
+document.getElementById('form-cifras').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,r=document.getElementById('retorno-cifras');r.textContent='Enviando…';fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(x){return x.json()}).then(function(d){if(d.success){r.textContent='Pronto! Você entrou na lista. Avisaremos no lançamento. 🎵';f.reset()}else{r.textContent='Não deu para enviar agora. Tente de novo em instantes.'}}).catch(function(){r.textContent='Não deu para enviar agora. Confira a internet e tente de novo.'})});
+</script>
 </div>
 </main>
 <footer>© 2026–2027 Creator Technology • <a href="../">Voltar à página principal</a></footer>
